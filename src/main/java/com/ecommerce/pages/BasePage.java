@@ -6,6 +6,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
@@ -38,6 +39,11 @@ public abstract class BasePage {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).getText().trim();
     }
 
+    protected void selectByVisibleText(By locator, String value) {
+        WebElement element = wait.until(ExpectedConditions.elementToBeClickable(locator));
+        new Select(element).selectByVisibleText(value);
+    }
+
     protected boolean isVisible(By locator) {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).isDisplayed();
     }
@@ -52,4 +58,3 @@ public abstract class BasePage {
         );
     }
 }
-
