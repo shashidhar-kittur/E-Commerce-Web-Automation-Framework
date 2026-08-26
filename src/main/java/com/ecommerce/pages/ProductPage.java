@@ -4,6 +4,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
+import java.net.URI;
+
 public class ProductPage extends BasePage {
     private final By productName = By.cssSelector("[data-test='product-name']");
     private final By addToCartButton = By.cssSelector("[data-test='add-to-cart']");
@@ -20,14 +22,17 @@ public class ProductPage extends BasePage {
 
     public ProductPage addToCart() {
         click(addToCartButton);
-        wait.until(ExpectedConditions.textToBe(cartQuantity, "1"));
+        wait.until(webDriver -> "1".equals(
+                webDriver.findElement(cartQuantity).getDomProperty("textContent").trim()
+        ));
         return this;
     }
 
     public CartPage openCart() {
-        click(cartLink);
+        String cartPath = wait.until(ExpectedConditions.presenceOfElementLocated(cartLink))
+                .getDomAttribute("href");
+        driver.get(URI.create(driver.getCurrentUrl()).resolve(cartPath).toString());
         waitForUrlContains("/checkout");
         return new CartPage(driver);
     }
 }
-

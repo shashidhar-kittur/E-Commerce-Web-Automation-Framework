@@ -2,6 +2,7 @@ package com.ecommerce.driver;
 
 import com.ecommerce.config.ConfigManager;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.Dimension;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -27,7 +28,7 @@ public final class DriverFactory {
 
         driver.manage().timeouts().implicitlyWait(Duration.ZERO);
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
-        driver.manage().window().maximize();
+        driver.manage().window().setSize(new Dimension(1920, 1080));
         DRIVER.set(driver);
     }
 
@@ -65,4 +66,3 @@ public final class DriverFactory {
         return options;
     }
 }
-

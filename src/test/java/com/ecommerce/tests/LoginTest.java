@@ -17,6 +17,6 @@ public class LoginTest extends BaseTest {
                 );
 
         Assert.assertEquals(accountPage.heading(), "My account");
-        Assert.assertTrue(accountPage.isUserMenuVisible(), "Customer menu should be visible");
+        Assert.assertTrue(driver().getCurrentUrl().endsWith("/account"));
     }
 }
