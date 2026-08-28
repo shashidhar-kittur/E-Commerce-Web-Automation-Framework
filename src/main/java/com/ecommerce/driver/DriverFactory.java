@@ -51,7 +51,11 @@ public final class DriverFactory {
     private static ChromeOptions chromeOptions(boolean headless) {
         ChromeOptions options = new ChromeOptions();
         if (headless) {
-            options.addArguments("--headless=new");
+            options.addArguments(
+                    "--headless=new",
+                    "--no-sandbox",
+                    "--disable-dev-shm-usage"
+            );
         }
         options.addArguments("--window-size=1920,1080", "--disable-notifications");
         return options;
